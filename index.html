@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b54">
+<title>My Ocean World</title>
+<style>
+:root{--navy:#07143b;--blue:#173b91;--cyan:#8cecff;--pink:#ff80bd;--white:#f4f8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#07143b;color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit}
+section{position:relative;min-height:100svh;padding:90px 7vw;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#home{padding:0;min-height:100svh}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,48,.15),rgba(5,12,48,.5) 55%,#07143b);z-index:-2}
+.hero-content{text-align:center;padding:24px;max-width:850px;animation:rise 1.4s ease both}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:#a8eaff;font-size:.75rem}
+h1{font-size:clamp(2.8rem,9vw,6.8rem);line-height:.95;margin:18px 0;text-shadow:0 8px 35px #001}
+.hero-content p{font-size:clamp(1rem,2.2vw,1.25rem);color:#e2f4ff}
+.pill,.play-btn,.scroll-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:13px 22px;color:white;background:rgba(16,47,113,.45);backdrop-filter:blur(10px);cursor:pointer;transition:.25s}
+.pill:hover,.play-btn:hover,.scroll-link:hover{transform:translateY(-3px);background:rgba(80,156,255,.35)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.2em;color:#d9f5ff;animation:bob 1.8s infinite}
+.section-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 20%,#2866bb 0,transparent 40%),radial-gradient(ellipse at 80% 80%,#542a92 0,transparent 42%),linear-gradient(145deg,#08194a,#102d72 55%,#10113f)}
+.section-bg:after{content:"";position:absolute;inset:0;opacity:.25;background-image:radial-gradient(#b8f5ff 1px,transparent 1px);background-size:42px 42px}
+.wrap{width:min(1100px,100%);position:relative}
+.kicker{color:var(--cyan);letter-spacing:.25em;text-transform:uppercase;font-size:.75rem}
+h2{font-size:clamp(2rem,5vw,4rem);margin:10px 0 18px}
+.lead{color:#d3e7ff;line-height:1.8;max-width:720px}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.profile-art{min-height:360px;border-radius:28px;background:linear-gradient(145deg,rgba(132,218,255,.25),rgba(144,93,255,.16)),url('assets/ocean-profile.jpg') center/cover;box-shadow:0 25px 70px #020b2d;border:1px solid #a6e8ff55}
+.info-card{padding:28px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(12px)}
+.info-row{padding:14px 0;border-bottom:1px solid #ffffff22}
+.info-row:last-child{border:0}
+.music-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.music-card{overflow:hidden;border-radius:25px;background:rgba(255,255,255,.1);border:1px solid #ffffff30;box-shadow:0 20px 55px #020b2c88;backdrop-filter:blur(12px)}
+.cover{height:260px;background:#142c68 center/cover no-repeat;display:grid;place-items:center;color:#c8f4ff;font-size:3rem}
+.cover span{background:#08143b99;padding:16px 22px;border-radius:18px}
+.music-body{padding:24px}
+.music-body h3{font-size:1.35rem;margin:0 0 8px}
+.music-body p{color:#d5e6ff;line-height:1.7}
+.music-body small{color:#a9dfff}
+.player-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.play-btn{background:linear-gradient(110deg,#2676d9,#8853c8);border:0}
+.status{font-size:.85rem;color:#bfeaff}
+#motivation{background:linear-gradient(145deg,#091943,#162b70 55%,#30165f)}
+.quote{font-size:clamp(1.05rem,2.3vw,1.4rem);line-height:2;color:#eff7ff;border-left:3px solid #8cecff;padding:8px 0 8px 25px}
+.end-mark{font-size:clamp(4rem,15vw,9rem);font-weight:200;letter-spacing:.08em;color:#c8f4ff;text-shadow:0 0 35px #71caff;animation:glow 3s ease-in-out infinite alternate}
+footer{padding:25px;text-align:center;background:#050d2a;color:#9eb8df;font-size:.8rem}
+.reveal{opacity:0;transform:translateY(45px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translate(-50%,9px)}}
+@keyframes glow{to{text-shadow:0 0 55px #71caff,0 0 100px #b76cff}}
+@media(max-width:720px){section{padding:75px 6vw}.profile,.music-grid{grid-template-columns:1fr}.profile-art{min-height:260px}.cover{height:220px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section id="home">
+  <!-- Ganti assets/intro.mp4 dengan video pembuka milikmu -->
+  <video class="hero-video" autoplay muted loop playsinline poster="assets/ocean-profile.jpg">
+    <source src="assets/intro.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <div class="eyebrow">A little world of mine</div>
+    <h1>BEYOND<br>THE OCEAN</h1>
+    <p>Welcome to my personal space. Explore the story, the music, and the little things that matter.</p>
+    <a class="pill" href="#about">Explore <span>↓</span></a>
+  </div>
+  <div class="scroll-cue">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section id="about">
+  <div class="section-bg"></div>
+  <div class="wrap profile reveal">
+    <div>
+      <div class="kicker">01 / Introduction</div>
+      <h2>A little about me</h2>
+      <p class="lead">Selamat datang di ruang kecilku. Di sini ada cerita tentang diriku, hal-hal yang kusukai, dan musik yang sering menemani hari-hariku.</p>
+      <div class="info-card">
+        <div class="info-row"><small>NAME</small><br><strong>Nama Kamu</strong></div>
+        <div class="info-row"><small>FAVORITE MUSIC</small><br><strong>English Music</strong></div>
+        <div class="info-row"><small>PERSONAL NOTE</small><br><strong>Enjoy the little things.</strong></div>
+      </div>
+    </div>
+    <div class="profile-art" role="img" aria-label="Ilustrasi laut"></div>
+  </div>
+</section>
+
+<section id="music">
+  <div class="section-bg"></div>
+  <div class="wrap reveal">
+    <div class="kicker">02 / My playlist</div>
+    <h2>Music that speaks</h2>
+    <p class="lead">Dua lagu yang punya cerita tentang cinta, kepercayaan, dan keberanian untuk membuka hati.</p>
+    <div class="music-grid">
+      <article class="music-card">
+        <div class="cover" style="background-image:linear-gradient(#07143b33,#07143b55),url('assets/shape-of-my-heart.jpg')"><span>♪</span></div>
+        <div class="music-body">
+          <small>FAVORITE SONG 01</small>
+          <h3>Shape of My Heart</h3>
+          <p>Lagu ini menggambarkan seseorang yang mencoba memahami makna di balik tindakan dan perasaannya. Ceritanya mengajak kita melihat bahwa hati manusia tidak selalu mudah dibaca, dan tidak semua hal bisa dijelaskan dengan kata-kata.</p>
+          <div class="player-row">
+            <button class="play-btn" data-audio="song1" type="button">▶ Putar lagu</button>
+            <span class="status" id="status1">Audio belum diputar</span>
+          </div>
+        </div>
+      </article>
+      <article class="music-card">
+        <div class="cover" style="background-image:linear-gradient(#07143b33,#07143b55),url('assets/i-lay-my-love-on-you.jpg')"><span>♫</span></div>
+        <div class="music-body">
+          <small>FAVORITE SONG 02</small>
+          <h3>I Lay My Love On You</h3>
+          <p>Lagu ini bercerita tentang rasa cinta yang tulus dan keinginan untuk memberikan kasih sayang kepada seseorang. Maknanya dekat dengan kepercayaan, ketulusan, dan keberanian untuk menunjukkan perasaan.</p>
+          <div class="player-row">
+            <button class="play-btn" data-audio="song2" type="button">▶ Putar lagu</button>
+            <span class="status" id="status2">Audio belum diputar</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="lead" style="font-size:.85rem;margin-top:22px">Catatan: pemutar hanya memainkan audio. Tidak ada video yang ditampilkan.</p>
+  </div>
+</section>
+
+<section id="motivation">
+  <div class="section-bg"></div>
+  <div class="wrap reveal">
+    <div class="kicker">03 / Keep going</div>
+    <h2>A reminder for myself</h2>
+    <p class="quote">Saat match berjalan panas dan health bar mulai menipis di menit-menit krusial, fokus dan ketenangan pikiran menjadi penentu apakah kita bisa membalikkan keadaan atau justru tumbang di tengah jalan, persis seperti saat menghadapi hari-hari berat di luar layar yang menuntut kesabaran ekstra agar tidak mudah terpancing emosi; setiap respawn dan kekalahan bukan alasan untuk menekan tombol menyerah, melainkan ruang belajar untuk membaca arah langkah dengan lebih jernih, memperbaiki celah kecil, dan tetap bertahan melewati ronde-ronde sulit—apalagi ketika ada seseorang yang diam-diam memberi semangat, mengingatkan untuk istirahat sejenak saat kepala mulai penat, dan membuat rasa lelah setelah berjuang terasa jauh lebih ringan karena tahu ada tempat pulang yang menenangkan setelah game selesai.</p>
+  </div>
+</section>
+
+<section id="ending">
+  <div class="section-bg"></div>
+  <div class="wrap reveal" style="text-align:center">
+    <div class="kicker">The end of this little journey</div>
+    <h2>Thanks for visiting</h2>
+    <p class="lead" style="margin:0 auto 24px">Every story has its quiet ending.</p>
+    <div class="end-mark">~</div>
+  </div>
+</section>
+
+<footer>Made with care · My Ocean World</footer>
+
+<!-- Audio lokal, tidak menampilkan video atau kontrol bawaan -->
+<audio id="song1" src="assets/shape-of-my-heart.mp3" preload="none"></audio>
+<audio id="song2" src="assets/i-lay-my-love-on-you.mp3" preload="none"></audio>
+
+<script>
+const players = {
+  song1: {audio: document.getElementById('song1'), status: document.getElementById('status1')},
+  song2: {audio: document.getElementById('song2'), status: document.getElementById('status2')}
+};
+document.querySelectorAll('[data-audio]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const key = button.dataset.audio;
+    const selected = players[key];
+    const audio = selected.audio;
+    if (!audio.getAttribute('src')) return;
+    if (audio.paused) {
+      Object.entries(players).forEach(([otherKey, item]) => {
+        if (otherKey !== key) {
+          item.audio.pause();
+          item.audio.currentTime = 0;
+          item.status.textContent = 'Audio dihentikan';
+          document.querySelector(`[data-audio="${otherKey}"]`).textContent = '▶ Putar lagu';
+        }
+      });
+      try {
+        await audio.play();
+        button.textContent = 'Ⅱ Jeda lagu';
+        selected.status.textContent = 'Sedang diputar';
+      } catch (error) {
+        selected.status.textContent = 'File audio belum tersedia';
+      }
+    } else {
+      audio.pause();
+      button.textContent = '▶ Lanjutkan lagu';
+      selected.status.textContent = 'Dijeda';
+    }
+  });
+});
+Object.values(players).forEach(item => {
+  item.audio.addEventListener('ended', () => {
+    item.status.textContent = 'Lagu selesai';
+    const key = Object.keys(players).find(k => players[k] === item);
+    document.querySelector(`[data-audio="${key}"]`).textContent = '▶ Putar lagu';
+  });
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.15});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
